@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_model_container"
+    android:orientation="vertical"
+    android:splitMotionEvents="false">
+
+    <!-- Model Toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:background="@drawable/bg_model_toolbar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <TextView
+            android:id="@+id/modeButton"
+            style="@style/ModelAction"
+            android:background="@drawable/bg_mode_button"
+            android:text="@string/move"
+            android:textColor="@color/mode_text_color" />
+
+        <TextView
+            android:id="@+id/labelsButton"
+            style="@style/ModelAction"
+            android:background="@drawable/bg_label_button"
+            android:text="@string/labels"
+            android:textColor="@color/label_text_color" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:background="#334155" />
+
+        <TextView
+            android:id="@+id/closeButton"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_close_button"
+            android:clickable="true"
+            android:contentDescription="@string/close"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="×"
+            android:textColor="#FB7185"
+            android:textSize="24sp" />
+
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#293950" />
+
+    <!-- 3D Model View -->
+    <FrameLayout
+        android:id="@+id/viewport"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#111C2E"
+        android:clipChildren="true"
+        android:clipToPadding="true">
+
+        <android.view.TextureView
+            android:id="@+id/modelSurface"
+            android:layout_width="@dimen/render_size"
+            android:layout_height="@dimen/render_size" />
+
+        <!-- Model Labels -->
+        <dev.rahul.viewer.view.LabelOverlayView
+            android:id="@+id/labelOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Loading Indicator -->
+        <LinearLayout
+            android:id="@+id/loadingContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#111C2E"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:indeterminate="true"
+                android:indeterminateTint="#818CF8" />
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/loading"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

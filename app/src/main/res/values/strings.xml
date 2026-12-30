@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Orbit Desk</string>
+    <string name="add_model">＋  Add model</string>
+    <string name="choose_model">Choose a 3D model</string>
+    <string name="empty">Add a model to begin\nDrag to move · Pinch to resize</string>
+    <string name="move">Move</string>
+    <string name="orbit">Orbit</string>
+    <string name="labels">Tags</string>
+    <string name="close">Close model</string>
+    <string name="loading">Loading…</string>
+    <string name="load_error">Couldn’t load model. Close and retry.</string>
+</resources>
